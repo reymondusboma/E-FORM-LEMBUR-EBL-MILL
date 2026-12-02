@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-SPL | PT. ETAM BERSAMA LESTARI MILL</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js">
+  <!-- SheetJS (Export & Import Excel Format SAP / BKM) -->
+  <script src="https://script.google.com/macros/s/AKfycbz-ThOgs4rpk1MFOs5EHY_DyJ9FroSsfiPnWe5iIy_9/dev"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f1f5f9;
+    }
+    /* Latar Belakang Industrial Palm Oil Mill yang Elegan & Menarik */
+    .hero-mill-bg {
+      background: linear-gradient(110deg, rgba(6, 78, 59, 0.94) 0%, rgba(15, 23, 42, 0.89) 100%),
+                  url('https://upload.wikimedia.org/wikipedia/commons/8/82/TAP_new_logo_Black.png?utm_source=id.wikipedia.org&utm_campaign=index&utm_content=original');
+      background-size: cover;
+      background-position: center;
+    }
+    .master-bg-pattern {
+      background-color: #ffffff;
+      background-image: radial-gradient(#10b981 0.65px, transparent 0.65px), radial-gradient(#10b981 0.65px, #f8fafc 0.65px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #059669; border-radius: 4px; }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION BAR -->
+  <nav class="bg-slate-950 text-white shadow-xl sticky top-0 z-40 border-b border-emerald-800/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16 items-center">
+        <!-- Brand -->
+        <div class="flex items-center space-x-3">
+          <div class="bg-gradient-to-br from-emerald-400 to-teal-600 p-2.5 rounded-xl text-slate-950 font-bold shadow-lg">
+            <i class="fa-solid fa-industry text-lg"></i>
+          </div>
+          <div>
+            <span class="font-extrabold text-lg tracking-tight block leading-none">E-FORM LEMBUR EBL <span class="text-emerald-400">MILL</span></span>
+            <span class="text-[11px] text-slate-400 font-medium">PT. ETAM BERSAMA LESTARI MILL</span>
+          </div>
+        </div>
+
+        <!-- User Info & Auth Button -->
+        <div class="flex items-center space-x-2 sm:space-x-3">
+          <div id="userBadge" class="hidden md:flex items-center bg-slate-900 border border-emerald-500/40 px-3.5 py-1.5 rounded-full text-xs">
+            <i class="fa-solid fa-id-badge text-emerald-400 mr-2"></i>
+            <span id="userNameDisplay" class="font-bold text-white">Guest</span>
+            <span id="userRoleDisplay" class="ml-2 px-2 py-0.5 bg-emerald-500 text-slate-950 font-extrabold rounded-full text-[10px]">PUBLIC</span>
+            <span id="userDivDisplay" class="ml-1.5 text-[10px] text-emerald-300 font-semibold"></span>
+          </div>
+
+          <button id="btnChangePass" onclick="openChangePasswordModal()" class="hidden bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 font-bold px-3 py-2 rounded-xl text-xs transition shadow flex items-center" title="Ganti Password Akun">
+            <i class="fa-solid fa-key sm:mr-1.5"></i> <span class="hidden sm:inline">Ganti Password</span>
+          </button>
+
+          <button id="btnOpenLogin" onclick="openLoginModal()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-4 py-2 rounded-xl text-sm transition shadow-md flex items-center">
+            <i class="fa-solid fa-right-to-bracket mr-2"></i> Login Kode Akses
+          </button>
+          <button id="btnLogout" onclick="logoutUser()" class="hidden bg-rose-600 hover:bg-rose-500 text-white font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm transition shadow-md flex items-center">
+            <i class="fa-solid fa-power-off sm:mr-1.5"></i> <span class="hidden sm:inline">Keluar</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO HEADER (DATABASE MASTER KARYAWAN PENGHUBUNG) -->
+  <header class="hero-mill-bg text-white py-8 px-4 shadow-inner">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div>
+          <span class="inline-flex items-center bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-bold px-3 py-1 rounded-full mb-2">
+            <span class="w-2 h-2 bg-emerald-400 rounded-full mr-2 animate-pulse"></span> ONLINE
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Portal Master Karyawan & Otorisasi Lembur Mill</h1>
+          <p class="text-slate-200 text-sm mt-1 max-w-2xl">
+            Database penghubung seluruh perangkat: <b>Mandor</b>, <b>Asisten/Staf</b>, <b>KTU</b>, dan <b>Mill Manager</b>.
+          </p>
+        </div>
+        
+        <!-- Statistik Real-time -->
+        <div class="flex gap-3 bg-slate-950/60 p-3.5 rounded-2xl border border-emerald-500/30 backdrop-blur-md">
+          <div class="text-center px-3 border-r border-slate-700">
+            <div id="statTotalKaryawan" class="text-2xl font-extrabold text-emerald-400">0</div>
+            <div class="text-[10px] text-slate-300 uppercase font-bold">Karyawan</div>
+          </div>
+          <div class="text-center px-3 border-r border-slate-700">
+            <div id="statPendingSPL" class="text-2xl font-extrabold text-amber-400">0</div>
+            <div class="text-[10px] text-slate-300 uppercase font-bold">Proses SPL</div>
+          </div>
+          <div class="text-center px-3">
+            <div id="statApprovedSAP" class="text-2xl font-extrabold text-sky-400">0</div>
+            <div class="text-[10px] text-slate-300 uppercase font-bold">Siap SAP</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MENU TABS NAVIGASI -->
+      <div class="flex overflow-x-auto space-x-2 mt-6 pb-1">
+        <button onclick="switchTab('tabMaster')" id="nav-tabMaster" class="tab-btn bg-white text-slate-950 font-extrabold px-4 py-2.5 rounded-xl text-sm shadow flex items-center whitespace-nowrap transition">
+          <i class="fa-solid fa-users mr-2 text-emerald-600"></i> Master Data Karyawan
+        </button>
+        <button onclick="switchTab('tabBuatSPL')" id="nav-tabBuatSPL" class="tab-btn bg-slate-900/80 hover:bg-slate-800 text-white font-semibold px-4 py-2.5 rounded-xl text-sm flex items-center whitespace-nowrap transition">
+          <i class="fa-solid fa-file-circle-plus mr-2 text-emerald-400"></i> Buat Perintah Lembur
+        </button>
+        <button onclick="switchTab('tabApproval')" id="nav-tabApproval" class="tab-btn bg-slate-900/80 hover:bg-slate-800 text-white font-semibold px-4 py-2.5 rounded-xl text-sm flex items-center whitespace-nowrap transition">
+          <i class="fa-solid fa-stamp mr-2 text-amber-400"></i> Otorisasi & Realisasi
+          <span id="badgeNotifApproval" class="ml-2 bg-rose-500 text-white text-xs font-extrabold px-2 py-0.5 rounded-full hidden">0</span>
+        </button>
+        <button onclick="switchTab('tabRekapSAP')" id="nav-tabRekapSAP" class="tab-btn bg-slate-900/80 hover:bg-slate-800 text-white font-semibold px-4 py-2.5 rounded-xl text-sm flex items-center whitespace-nowrap transition">
+          <i class="fa-solid fa-file-excel mr-2 text-sky-400"></i> Rekap Bulanan & Export SAP
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- LOADING OVERLAY -->
+    <div id="loadingOverlay" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 flex flex-col items-center justify-center text-white">
+      <i class="fa-solid fa-gear fa-spin text-5xl text-emerald-400 mb-3"></i>
+      <p class="font-bold text-lg tracking-wide">Harap Tunggu</p>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: HALAMAN UTAMA (MASTER DATA KARYAWAN - BKM 2026)                -->
+    <!-- ===================================================================== -->
+    <section id="tabMaster" class="tab-content block">
+      <div class="master-bg-pattern rounded-2xl shadow-xl p-6 border border-slate-200">
+        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-6 bg-white/95 p-4 rounded-xl border border-slate-200/80 shadow-sm">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900 flex items-center">
+              <i class="fa-solid fa-address-card text-emerald-600 mr-2.5"></i> Master Data Karyawan (01. ABSENSI BKM 2026)
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">Database induk terhubung ke seluruh perangkat Mandor, Asisten/Staf, KTU, dan Mill Manager.</p>
+          </div>
+          
+          <!-- Filter, Search & Sync Excel -->
+          <div class="flex flex-wrap gap-2 w-full lg:w-auto">
+            <select id="filterDivisiMaster" onchange="renderMasterKaryawan()" class="bg-slate-50 border border-slate-300 text-sm rounded-xl px-3 py-2 font-bold text-slate-700 focus:ring-2 focus:ring-emerald-500 outline-none">
+              <option value="ALL">Semua Divisi</option>
+              <option value="PROSES A">PROSES A (Adi Martin)</option>
+              <option value="PROSES B">PROSES B (Agung K Situmorang)</option>
+              <option value="MAINTENANCE">MAINTENANCE (Haris Pramana)</option>
+              <option value="POWER HOUSE">POWER HOUSE (Eki Sianto)</option>
+              <option value="LAB">LAB (Zulfri Sitorus)</option>
+              <option value="GUDANG">GUDANG (Tutri Tindaon)</option>
+              <option value="ADMIN">ADMIN (Tutri Tindaon)</option>
+              <option value="BAGGING">BAGGING (Aditiya Hengki Pratama)</option>
+              <option value="TEKNIK">TEKNIK (Aditiya Hengki Pratama)</option>
+              <option value="LOGISTIK">LOGISTIK (Aditiya Hengki Pratama)</option>
+              <option value="GA">GA (Hilarin V Sitinjak)</option>
+            </select>
+            <div class="relative flex-grow sm:w-56">
+              <i class="fa-solid fa-search absolute left-3 top-3 text-slate-400 text-sm"></i>
+              <input type="text" id="searchKaryawan" onkeyup="renderMasterKaryawan()" placeholder="Cari NIK atau Nama..." class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+            </div>
+            
+            <input type="file" id="excelBkmInput" accept=".xlsx,.xls" class="hidden" onchange="handleImportExcelBKM(event)">
+            <button onclick="document.getElementById('excelBkmInput').click()" class="bg-sky-600 hover:bg-sky-700 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold transition shadow flex items-center" title="Sinkronisasi Langsung dari File Excel BKM">
+              <i class="fa-solid fa-file-import mr-1.5"></i> Sync Excel BKM
+            </button>
+            <button onclick="loadData()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-sm font-bold transition shadow" title="Refresh Data">
+              <i class="fa-solid fa-rotate"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabel Master Karyawan -->
+        <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm bg-white">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                <th class="py-3.5 px-4 font-bold">No</th>
+                <th class="py-3.5 px-4 font-bold">NIK</th>
+                <th class="py-3.5 px-4 font-bold">Nama Karyawan</th>
+                <th class="py-3.5 px-4 font-bold">Jabatan</th>
+                <th class="py-3.5 px-4 font-bold">Status</th>
+                <th class="py-3.5 px-4 font-bold">Divisi</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyMasterKaryawan" class="divide-y divide-slate-200 text-sm">
+              <!-- Diisi via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: FORM BUAT PERINTAH LEMBUR (KHUSUS 11 MANDOR & 8 ASISTEN/STAF)  -->
+    <!-- ===================================================================== -->
+    <section id="tabBuatSPL" class="tab-content hidden">
+      <div id="alertAksesBuat" class="bg-amber-50 border-l-4 border-amber-500 p-5 rounded-xl mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+        <div class="flex items-center">
+          <i class="fa-solid fa-lock text-amber-500 text-2xl mr-4"></i>
+          <div>
+            <h4 class="font-extrabold text-amber-900 text-sm">Otoritas Pembuat Perintah Lembur</h4>
+            <p class="text-xs text-amber-800 mt-0.5">Silakan login menggunakan salah satu dari <b>Kode Akses Mandor</b> atau <b> Asisten/Staf</b> untuk membuat Form Perintah Lembur.</p>
+          </div>
+        </div>
+        <button onclick="openLoginModal()" class="bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold px-5 py-2.5 rounded-xl shadow">Login Kode Akses</button>
+      </div>
+
+      <div id="formBuatContainer" class="hidden glass-card rounded-2xl shadow-xl p-6">
+        <div class="border-b border-slate-200 pb-4 mb-6">
+          <h2 class="text-xl font-extrabold text-slate-900"><i class="fa-solid fa-file-signature text-emerald-600 mr-2"></i> Form Perintah Lembur - Rencana (Tahap 1)</h2>
+          <p class="text-xs text-slate-500 mt-1">Alur Otorisasi Rencana: <b>Pembuat (Mandor/Asisten) ➔ Asisten/Staf Divisi ➔ KTU ➔ Mill Manager</b></p>
+        </div>
+
+        <form id="formSPL" onsubmit="submitFormSPL(event)" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Tanggal Lembur</label>
+              <input type="date" id="splTanggal" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-bold focus:ring-2 focus:ring-emerald-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Jam Mulai Rencana</label>
+              <input type="time" id="splJamMulai" onchange="hitungJamRencana()" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-bold focus:ring-2 focus:ring-emerald-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Jam Selesai Rencana</label>
+              <div class="flex gap-2">
+                <input type="time" id="splJamSelesai" onchange="hitungJamRencana()" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-bold focus:ring-2 focus:ring-emerald-500 outline-none">
+                <div class="bg-emerald-100 text-emerald-900 font-extrabold px-3.5 py-2.5 rounded-xl text-sm flex items-center whitespace-nowrap">
+                  <span id="labelTotalJamRencana">0</span> Jam
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Uraian Pekerjaan Lembur</label>
+            <textarea id="splPekerjaan" rows="2" required placeholder="Tuliskan detail pekerjaan lembur..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none"></textarea>
+          </div>
+
+          <!-- Pilih Karyawan dari Master Data -->
+          <div>
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+              <label class="block text-xs font-bold text-slate-700 uppercase">Pilih Karyawan (<span id="countSelectedEmp" class="text-emerald-600 font-extrabold">0</span> terpilih)</label>
+              <select id="filterDivisiPilih" onchange="renderChecklistKaryawan()" class="bg-slate-100 border border-slate-300 text-xs rounded-lg px-2.5 py-1.5 font-bold">
+                <option value="ALL">Semua Divisi</option>
+                <option value="PROSES A">PROSES A</option>
+                <option value="PROSES B">PROSES B</option>
+                <option value="MAINTENANCE">MAINTENANCE</option>
+                <option value="POWER HOUSE">POWER HOUSE</option>
+                <option value="LAB">LAB</option>
+                <option value="GUDANG">GUDANG</option>
+                <option value="ADMIN">ADMIN</option>
+                <option value="BAGGING">BAGGING</option>
+                <option value="TEKNIK">TEKNIK</option>
+                <option value="LOGISTIK">LOGISTIK</option>
+                <option value="GA">GA</option>
+              </select>
+            </div>
+            
+            <div id="checklistKaryawanContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-64 overflow-y-auto p-3 bg-slate-50 rounded-xl border border-slate-200">
+              <!-- Diisi via JS -->
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-2">
+            <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-6 py-3 rounded-xl shadow-lg transition flex items-center">
+              <i class="fa-solid fa-paper-plane mr-2"></i> Ajukan Rencana Lembur
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: OTORISASI BERJENJANG (ASISTEN -> KTU -> MILL MANAGER)          -->
+    <!-- ===================================================================== -->
+    <section id="tabApproval" class="tab-content hidden">
+      <div class="glass-card rounded-2xl shadow-xl p-6">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900"><i class="fa-solid fa-stamp text-emerald-600 mr-2"></i> Panel Otorisasi & Realisasi Lembur</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Otorisasi berjenjang (Asisten/Staf ➔ KTU ➔ Risdiyanto Ginting selaku Mill Manager) untuk Rencana & Realisasi.</p>
+          </div>
+          <select id="filterStatusSPL" onchange="renderDaftarSPL()" class="bg-slate-50 border border-slate-300 text-sm rounded-xl px-3 py-2 font-bold outline-none">
+            <option value="ALL">Semua Dokumen SPL</option>
+            <option value="ACTION_NEEDED">Menunggu Otorisasi / Tindakan Saya</option>
+            <option value="RENCANA">Tahap 1: Otorisasi Rencana</option>
+            <option value="READY_REALISASI">Siap Input Realisasi</option>
+            <option value="REALISASI">Tahap 2: Otorisasi Realisasi</option>
+            <option value="FINAL_APPROVED_SAP">Selesai (Submit Final SAP)</option>
+          </select>
+        </div>
+
+        <div id="daftarSPLContainer" class="space-y-4">
+          <!-- Diisi via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: REKAP BULANAN PER DIVISI & EXPORT EXCEL FORMAT SAP             -->
+    <!-- ===================================================================== -->
+    <section id="tabRekapSAP" class="tab-content hidden">
+      <div class="glass-card rounded-2xl shadow-xl p-6">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 pb-4 border-b border-slate-200">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900"><i class="fa-solid fa-chart-column text-emerald-600 mr-2"></i> Rekap Jam Lembur Bulanan & Ekspor SAP</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Menampilkan data yang telah mendapat <b>Submit Persetujuan Akhir oleh Mill Manager</b>.</p>
+          </div>
+          
+          <div class="flex flex-wrap gap-2">
+            <input type="month" id="filterBulanRekap" onchange="renderRekapDanSAP()" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold outline-none">
+            <button onclick="exportExcelSAP()" class="bg-sky-600 hover:bg-sky-700 text-white font-extrabold px-4 py-2 rounded-xl text-sm shadow-md flex items-center transition">
+              <i class="fa-solid fa-file-excel mr-2"></i> Export Excel SAP (.xlsx)
+            </button>
+          </div>
+        </div>
+
+        <!-- Ringkasan Jam Lembur Per Divisi -->
+        <h3 class="text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-3">1. Rekapitulasi Total Jam Lembur Per Divisi</h3>
+        <div id="rekapDivisiCards" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 mb-8">
+          <!-- Diisi via JS -->
+        </div>
+
+        <!-- Tabel Preview Format SAP -->
+        <h3 class="text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-3">2. Data Siap Input Sistem SAP (Final Submit Risdiyanto Ginting)</h3>
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table id="tableSAP" class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-900 text-white text-xs uppercase">
+                <th class="py-3 px-4">Personnel No (NIK)</th>
+                <th class="py-3 px-4">Nama Karyawan</th>
+                <th class="py-3 px-4">Divisi</th>
+                <th class="py-3 px-4">Tanggal</th>
+                <th class="py-3 px-4">Attendance Type</th>
+                <th class="py-3 px-4">Start Time</th>
+                <th class="py-3 px-4">End Time</th>
+                <th class="py-3 px-4">Overtime Hours</th>
+                <th class="py-3 px-4">No. SPL</th>
+              </tr>
+            </thead>
+            <tbody id="tbodySAP" class="divide-y divide-slate-200 text-sm bg-white">
+              <!-- Diisi via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL LOGIN KODE AKSES OTORITAS                                       -->
+  <!-- ===================================================================== -->
+  <div id="loginModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-lg font-extrabold text-slate-900"><i class="fa-solid fa-key text-emerald-600 mr-2"></i> Login Kode Akses Otoritas</h3>
+        <button onclick="closeLoginModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+      
+      <form onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">ID Pengguna</label>
+          <input type="text" id="loginUserId" required placeholder="Masukkan ID" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-bold focus:ring-2 focus:ring-emerald-500 outline-none">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Password</label>
+          <input type="password" id="loginPassword" required placeholder="••••••" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-bold focus:ring-2 focus:ring-emerald-500 outline-none">
+        </div>
+        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3 rounded-xl shadow-md transition">
+          Masuk ke Sistem
+        </button>
+      </form>
+
+        <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+          <div class="font-bold text-emerald-800 mb-1">3. 11 Mandor Divisi (Pembuat SPL):</div>
+          <div class="text-[10px] text-slate-600">
+            <code>mandor.prosesa</code>, <code>mandor.prosesb</code>, <code>mandor.maint</code>, <code>mandor.ph</code>, <code>mandor.lab</code>, <code>mandor.gudang</code>, <code>mandor.admin</code>, <code>mandor.bagging</code>, <code>mandor.teknik</code>, <code>mandor.logistik</code>, <code>mandor.ga</code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL GANTI PASSWORD KODE AKSES                                       -->
+  <!-- ===================================================================== -->
+  <div id="changePasswordModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-lg font-extrabold text-slate-900"><i class="fa-solid fa-shield-halved text-amber-500 mr-2"></i> Ubah Password Kode Akses</h3>
+        <button onclick="closeChangePasswordModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+      
+      <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 mb-4 text-xs text-slate-600">
+        Akun aktif: <b id="cpUserDisplay" class="text-slate-900"></b>
+      </div>
+
+      <form onsubmit="handleChangePassword(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Password Lama</label>
+          <input type="password" id="oldPassword" required placeholder="Masukkan password saat ini" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-bold focus:ring-2 focus:ring-emerald-500 outline-none">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Password Baru</label>
+          <input type="password" id="newPassword" required minlength="4" placeholder="Minimal 4 karakter" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-bold focus:ring-2 focus:ring-emerald-500 outline-none">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Konfirmasi Password Baru</label>
+          <input type="password" id="confirmNewPassword" required minlength="4" placeholder="Ulangi password baru" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-bold focus:ring-2 focus:ring-emerald-500 outline-none">
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeChangePasswordModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2.5 rounded-xl text-xs">Batal</button>
+          <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-5 py-2.5 rounded-xl text-xs shadow-md transition">
+            Simpan Password Baru
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL INPUT REALISASI LEMBUR (TAHAP 2)                                -->
+  <!-- ===================================================================== -->
+  <div id="realisasiModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-lg font-extrabold text-slate-900"><i class="fa-solid fa-stopwatch text-emerald-600 mr-2"></i> Input Realisasi Lembur</h3>
+        <button onclick="closeRealisasiModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+      <form onsubmit="submitRealisasi(event)" class="space-y-4">
+        <input type="hidden" id="realSplId">
+        <div class="bg-emerald-50 p-3 rounded-xl text-xs text-emerald-900 font-medium border border-emerald-200">
+          Masukkan jam aktual pelaksanaan lembur untuk <b id="labelRealSplId"></b>. Dokumen akan diteruskan untuk otorisasi Asisten ➔ KTU ➔ Submit Final Mill Manager.
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Jam Mulai Aktual</label>
+            <input type="time" id="realJamMulai" onchange="hitungJamRealisasi()" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Jam Selesai Aktual</label>
+            <input type="time" id="realJamSelesai" onchange="hitungJamRealisasi()" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold">
+          </div>
+        </div>
+        <div class="bg-slate-100 p-3 rounded-xl flex justify-between items-center">
+          <span class="text-xs font-bold text-slate-600">Total Jam Realisasi:</span>
+          <span class="text-lg font-extrabold text-emerald-700"><span id="labelTotalJamReal">0</span> Jam</span>
+        </div>
+        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3 rounded-xl shadow-md">
+          Kirim Realisasi Lembur
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CUSTOM MESSAGE & CONFIRMATION MODAL (PENGGANTI ALERT/CONFIRM/PROMPT)  -->
+  <!-- ===================================================================== -->
+  <div id="customDialogModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center space-x-3 mb-3">
+        <div id="dialogIconBg" class="p-2.5 rounded-xl bg-emerald-100 text-emerald-600">
+          <i id="dialogIcon" class="fa-solid fa-circle-info text-lg"></i>
+        </div>
+        <h3 id="dialogTitle" class="text-base font-extrabold text-slate-900">Informasi Sistem</h3>
+      </div>
+      <p id="dialogMessage" class="text-sm text-slate-600 leading-relaxed mb-4"></p>
+      
+      <div id="dialogInputContainer" class="hidden mb-4">
+        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Alasan Penolakan</label>
+        <input type="text" id="dialogInput" placeholder="Tuliskan alasan penolakan dokumen..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-rose-500 outline-none">
+      </div>
+
+      <div class="flex justify-end gap-2">
+        <button id="dialogCancelBtn" onclick="closeCustomDialog()" class="hidden bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2 rounded-xl text-xs">Batal</button>
+        <button id="dialogConfirmBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-5 py-2 rounded-xl text-xs shadow">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC                                                      -->
+  <!-- ===================================================================== -->
+  <script>
+    let masterKaryawan = [];
+    let dataLembur = [];
+    let currentUser = null;
+
+    // Helper Modal Pengganti Alert / Confirm / Prompt
+    function showAppMessage(title, message, type = 'info') {
+      const modal = document.getElementById('customDialogModal');
+      const iconBg = document.getElementById('dialogIconBg');
+      const icon = document.getElementById('dialogIcon');
+      document.getElementById('dialogTitle').innerText = title;
+      document.getElementById('dialogMessage').innerText = message;
+      document.getElementById('dialogInputContainer').classList.add('hidden');
+      document.getElementById('dialogCancelBtn').classList.add('hidden');
+
+      if (type === 'error') {
+        iconBg.className = 'p-2.5 rounded-xl bg-rose-100 text-rose-600';
+        icon.className = 'fa-solid fa-circle-exclamation text-lg';
+      } else if (type === 'success') {
+        iconBg.className = 'p-2.5 rounded-xl bg-emerald-100 text-emerald-600';
+        icon.className = 'fa-solid fa-circle-check text-lg';
+      } else {
+        iconBg.className = 'p-2.5 rounded-xl bg-sky-100 text-sky-600';
+        icon.className = 'fa-solid fa-circle-info text-lg';
+      }
+
+      const confirmBtn = document.getElementById('dialogConfirmBtn');
+      confirmBtn.className = 'bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-5 py-2 rounded-xl text-xs shadow';
+      confirmBtn.innerText = 'OK';
+      confirmBtn.onclick = closeCustomDialog;
+      modal.classList.remove('hidden');
+    }
+
+    function showAppConfirm(title, message, requireInput, onConfirmCallback) {
+      const modal = document.getElementById('customDialogModal');
+      const iconBg = document.getElementById('dialogIconBg');
+      const icon = document.getElementById('dialogIcon');
+      document.getElementById('dialogTitle').innerText = title;
+      document.getElementById('dialogMessage').innerText = message;
+      document.getElementById('dialogCancelBtn').classList.remove('hidden');
+
+      const inputWrap = document.getElementById('dialogInputContainer');
+      const inputEl = document.getElementById('dialogInput');
+      inputEl.value = '';
+
+      if (requireInput) {
+        inputWrap.classList.remove('hidden');
+        iconBg.className = 'p-2.5 rounded-xl bg-rose-100 text-rose-600';
+        icon.className = 'fa-solid fa-ban text-lg';
+        document.getElementById('dialogConfirmBtn').className = 'bg-rose-600 hover:bg-rose-700 text-white font-extrabold px-5 py-2 rounded-xl text-xs shadow';
+      } else {
+        inputWrap.classList.add('hidden');
+        iconBg.className = 'p-2.5 rounded-xl bg-amber-100 text-amber-600';
+        icon.className = 'fa-solid fa-stamp text-lg';
+        document.getElementById('dialogConfirmBtn').className = 'bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-5 py-2 rounded-xl text-xs shadow';
+      }
+
+      const confirmBtn = document.getElementById('dialogConfirmBtn');
+      confirmBtn.innerText = 'Konfirmasi';
+      confirmBtn.onclick = function() {
+        const val = inputEl.value;
+        closeCustomDialog();
+        onConfirmCallback(val);
+      };
+      modal.classList.remove('hidden');
+    }
+
+    function closeCustomDialog() {
+      document.getElementById('customDialogModal').classList.add('hidden');
+    }
+
+    window.onload = function() {
+      const now = new Date();
+      document.getElementById('filterBulanRekap').value = now.toISOString().slice(0, 7);
+      document.getElementById('splTanggal').value = now.toISOString().slice(0, 10);
+      loadData();
+    };
+
+    function showLoading(show) {
+      document.getElementById('loadingOverlay').classList.toggle('hidden', !show);
+    }
+
+    function loadData() {
+      showLoading(true);
+      google.script.run
+        .withSuccessHandler(function(res) {
+          showLoading(false);
+          if (res.status === 'success') {
+            masterKaryawan = res.karyawan;
+            dataLembur = res.lembur;
+            updateDashboardStats();
+            renderMasterKaryawan();
+            renderChecklistKaryawan();
+            renderDaftarSPL();
+            renderRekapDanSAP();
+          } else {
+            showAppMessage('Gagal Memuat Data', res.message, 'error');
+          }
+        })
+        .withFailureHandler(function(err) {
+          showLoading(false);
+          showAppMessage('Kesalahan Koneksi', 'Koneksi server bermasalah: ' + err, 'error');
+        })
+        .getInitialData();
+    }
+
+    function updateDashboardStats() {
+      document.getElementById('statTotalKaryawan').innerText = masterKaryawan.length;
+      const uniqueSPL = [...new Set(dataLembur.map(d => d.SPL_ID))];
+      const sapSPL = [...new Set(dataLembur.filter(d => d.STATUS === 'FINAL_APPROVED_SAP').map(d => d.SPL_ID))];
+      document.getElementById('statPendingSPL').innerText = uniqueSPL.length - sapSPL.length;
+      document.getElementById('statApprovedSAP').innerText = sapSPL.length;
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-slate-950', 'font-extrabold', 'shadow');
+        btn.classList.add('bg-slate-900/80', 'text-white', 'font-semibold');
+      });
+      const activeBtn = document.getElementById('nav-' + tabId);
+      activeBtn.classList.remove('bg-slate-900/80', 'text-white', 'font-semibold');
+      activeBtn.classList.add('bg-white', 'text-slate-950', 'font-extrabold', 'shadow');
+    }
+
+    // --- OTENTIKASI LOGIN & GANTI PASSWORD ---
+    function openLoginModal() { document.getElementById('loginModal').classList.remove('hidden'); }
+    function closeLoginModal() { document.getElementById('loginModal').classList.add('hidden'); }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const uid = document.getElementById('loginUserId').value;
+      const pwd = document.getElementById('loginPassword').value;
+      showLoading(true);
+      google.script.run.withSuccessHandler(function(res) {
+        showLoading(false);
+        if (res.status === 'success') {
+          currentUser = res.user;
+          document.getElementById('loginPassword').value = '';
+          closeLoginModal();
+          updateUIByRole();
+          renderChecklistKaryawan();
+          renderDaftarSPL();
+          showAppMessage('Login Berhasil', `Selamat datang, ${currentUser.nama} (${currentUser.role}).`, 'success');
+        } else {
+          showAppMessage('Login Gagal', res.message, 'error');
+        }
+      }).loginUser(uid, pwd);
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      updateUIByRole();
+      renderDaftarSPL();
+    }
+
+    function openChangePasswordModal() {
+      if (!currentUser) return;
+      document.getElementById('cpUserDisplay').innerText = `${currentUser.nama} (${currentUser.id})`;
+      document.getElementById('oldPassword').value = '';
+      document.getElementById('newPassword').value = '';
+      document.getElementById('confirmNewPassword').value = '';
+      document.getElementById('changePasswordModal').classList.remove('hidden');
+    }
+
+    function closeChangePasswordModal() {
+      document.getElementById('changePasswordModal').classList.add('hidden');
+    }
+
+    function handleChangePassword(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+      const oldPass = document.getElementById('oldPassword').value;
+      const newPass = document.getElementById('newPassword').value;
+      const confirmPass = document.getElementById('confirmNewPassword').value;
+
+      if (newPass !== confirmPass) {
+        return showAppMessage('Validasi Password', 'Konfirmasi password baru tidak cocok!', 'error');
+      }
+
+      showLoading(true);
+      google.script.run.withSuccessHandler(function(res) {
+        showLoading(false);
+        if (res.status === 'success') {
+          closeChangePasswordModal();
+          showAppMessage('Berhasil', res.message, 'success');
+        } else {
+          showAppMessage('Gagal Ganti Password', res.message, 'error');
+        }
+      }).changeUserPassword(currentUser.id, oldPass, newPass);
+    }
+
+    function updateUIByRole() {
+      const btnLogin = document.getElementById('btnOpenLogin');
+      const btnLogout = document.getElementById('btnLogout');
+      const btnChangePass = document.getElementById('btnChangePass');
+      const userBadge = document.getElementById('userBadge');
+      const alertBuat = document.getElementById('alertAksesBuat');
+      const formBuat = document.getElementById('formBuatContainer');
+
+      if (currentUser) {
+        btnLogin.classList.add('hidden');
+        btnLogout.classList.remove('hidden');
+        btnChangePass.classList.remove('hidden');
+        userBadge.classList.remove('hidden');
+        document.getElementById('userNameDisplay').innerText = currentUser.nama;
+        document.getElementById('userRoleDisplay').innerText = currentUser.role;
+        document.getElementById('userDivDisplay').innerText = currentUser.divisi !== 'ALL' ? `(${currentUser.divisi})` : '';
+
+        if (currentUser.role === 'MANDOR' || currentUser.role === 'ASISTEN') {
+          alertBuat.classList.add('hidden');
+          formBuat.classList.remove('hidden');
+          const userDivs = currentUser.divisi.split(',');
+          if (userDivs.length === 1) {
+            document.getElementById('filterDivisiPilih').value = userDivs[0];
+          }
+        } else {
+          alertBuat.classList.remove('hidden');
+          formBuat.classList.add('hidden');
+        }
+      } else {
+        btnLogin.classList.remove('hidden');
+        btnLogout.classList.add('hidden');
+        btnChangePass.classList.add('hidden');
+        userBadge.classList.add('hidden');
+        alertBuat.classList.remove('hidden');
+        formBuat.classList.add('hidden');
+      }
+    }
+
+    // --- IMPORT / SINKRONISASI MASTER DATA DARI FILE EXCEL BKM 2026 ---
+    function handleImportExcelBKM(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      showLoading(true);
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = new Uint8Array(e.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
+          let extractedEmployees = [];
+          let counter = 1;
+
+          workbook.SheetNames.forEach(sheetName => {
+            const ws = workbook.Sheets[sheetName];
+            const rows = XLSX.utils.sheet_to_json(ws, { header: 1 });
+            rows.forEach(r => {
+              if (r && r.length >= 3) {
+                const col1 = String(r[1] || '').trim();
+                const col2 = String(r[2] || '').trim();
+                const col3 = String(r[3] || '').trim();
+                const col4 = String(r[4] || '').trim();
+                const col5 = String(r[5] || sheetName).trim().toUpperCase();
+                if (col2 && col2 !== 'NAMA' && col2 !== 'NAMA KARYAWAN' && !col2.includes('ABSENSI') && isNaN(Number(col2))) {
+                  extractedEmployees.push([counter++, col1, col2, col3 || col5, col4 || 'SKU', col5]);
+                }
+              }
+            });
+          });
+
+          if (extractedEmployees.length > 0) {
+            google.script.run.withSuccessHandler(function(res) {
+              showLoading(false);
+              showAppMessage('Sinkronisasi Berhasil', `${extractedEmployees.length} data karyawan dari file Excel berhasil disinkronkan tanpa mengubah nama asli.`, 'success');
+              loadData();
+            }).syncMasterKaryawanFromExcel(extractedEmployees);
+          } else {
+            showLoading(false);
+            showAppMessage('Format Tidak Sesuai', 'Tidak ditemukan baris data karyawan yang valid di dalam file Excel.', 'error');
+          }
+        } catch (err) {
+          showLoading(false);
+          showAppMessage('Gagal Membaca File', err.toString(), 'error');
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    // --- TAB 1: MASTER DATA KARYAWAN ---
+    function renderMasterKaryawan() {
+      const divFilter = document.getElementById('filterDivisiMaster').value;
+      const search = document.getElementById('searchKaryawan').value.toLowerCase();
+      const tbody = document.getElementById('tbodyMasterKaryawan');
+      tbody.innerHTML = '';
+
+      const filtered = masterKaryawan.filter(k => {
+        const matchDiv = divFilter === 'ALL' || k.DIVISI === divFilter;
+        const matchSearch = String(k.NAMA).toLowerCase().includes(search) || String(k.NIK).toLowerCase().includes(search);
+        return matchDiv && matchSearch;
+      });
+
+      filtered.forEach((k, idx) => {
+        tbody.innerHTML += `
+          <tr class="hover:bg-emerald-50/80 transition">
+            <td class="py-3 px-4 font-semibold text-slate-500">${idx + 1}</td>
+            <td class="py-3 px-4 font-mono font-bold text-emerald-800">${k.NIK || '-'}</td>
+            <td class="py-3 px-4 font-bold text-slate-900">${k.NAMA}</td>
+            <td class="py-3 px-4 text-slate-600 text-xs font-semibold">${k.JABATAN}</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-xs font-bold">${k.STATUS_KARYAWAN}</span></td>
+            <td class="py-3 px-4"><span class="px-2.5 py-1 bg-emerald-100 text-emerald-900 rounded-full text-xs font-extrabold">${k.DIVISI}</span></td>
+          </tr>
+        `;
+      });
+    }
+
+    // --- TAB 2: CHECKLIST KARYAWAN ---
+    function renderChecklistKaryawan() {
+      const divFilter = document.getElementById('filterDivisiPilih').value;
+      const container = document.getElementById('checklistKaryawanContainer');
+      container.innerHTML = '';
+
+      masterKaryawan
+        .filter(k => divFilter === 'ALL' || k.DIVISI === divFilter)
+        .forEach(k => {
+          container.innerHTML += `
+            <label class="flex items-center p-2.5 bg-white rounded-xl border border-slate-200 hover:border-emerald-500 cursor-pointer transition shadow-sm">
+              <input type="checkbox" name="empCheck" value='${JSON.stringify(k).replace(/'/g, "&#39;")}' onchange="updateSelectedCount()" class="w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500">
+              <div class="ml-2.5 overflow-hidden">
+                <div class="text-xs font-extrabold text-slate-800 truncate">${k.NAMA}</div>
+                <div class="text-[10px] text-slate-500 font-medium">${k.NIK || 'Non-NIK'} • ${k.DIVISI}</div>
+              </div>
+            </label>
+          `;
+        });
+    }
+
+    function updateSelectedCount() {
+      const count = document.querySelectorAll('input[name="empCheck"]:checked').length;
+      document.getElementById('countSelectedEmp').innerText = count;
+    }
+
+    function calculateHours(startStr, endStr) {
+      if (!startStr || !endStr) return 0;
+      const [h1, m1] = startStr.split(':').map(Number);
+      const [h2, m2] = endStr.split(':').map(Number);
+      let diff = (h2 + m2/60) - (h1 + m1/60);
+      if (diff < 0) diff += 24;
+      return Math.round(diff * 10) / 10;
+    }
+
+    function hitungJamRencana() {
+      const s = document.getElementById('splJamMulai').value;
+      const e = document.getElementById('splJamSelesai').value;
+      document.getElementById('labelTotalJamRencana').innerText = calculateHours(s, e);
+    }
+
+    function submitFormSPL(e) {
+      e.preventDefault();
+      if (!currentUser) return showAppMessage('Akses Ditolak', 'Silakan login terlebih dahulu!', 'error');
+      
+      const checkedBoxes = document.querySelectorAll('input[name="empCheck"]:checked');
+      if (checkedBoxes.length === 0) return showAppMessage('Validasi Form', 'Pilih minimal 1 karyawan!', 'error');
+
+      const karyawanList = Array.from(checkedBoxes).map(cb => JSON.parse(cb.value));
+      const payload = {
+        tanggal: document.getElementById('splTanggal').value,
+        jamMulaiRencana: document.getElementById('splJamMulai').value,
+        jamSelesaiRencana: document.getElementById('splJamSelesai').value,
+        totalJamRencana: parseFloat(document.getElementById('labelTotalJamRencana').innerText),
+        pekerjaan: document.getElementById('splPekerjaan').value,
+        creatorName: currentUser.nama,
+        creatorRole: currentUser.role,
+        karyawanList: karyawanList
+      };
+
+      showLoading(true);
+      google.script.run.withSuccessHandler(function(res) {
+        showLoading(false);
+        showAppMessage(res.status === 'success' ? 'Berhasil' : 'Gagal', res.message, res.status === 'success' ? 'success' : 'error');
+        if (res.status === 'success') {
+          document.getElementById('formSPL').reset();
+          updateSelectedCount();
+          loadData();
+          switchTab('tabApproval');
+        }
+      }).submitRencanaLembur(payload);
+    }
+
+    // --- TAB 3: OTORISASI BERJENJANG & REALISASI ---
+    function getStatusBadge(status) {
+      const map = {
+        'PENDING_ASISTEN_RENCANA': { text: 'Tahap 1: Menunggu Otorisasi Asisten/Staf', color: 'bg-amber-100 text-amber-800' },
+        'PENDING_KTU_RENCANA': { text: 'Tahap 1: Menunggu Otorisasi KTU', color: 'bg-amber-100 text-amber-800' },
+        'PENDING_MM_RENCANA': { text: 'Tahap 1: Menunggu Otorisasi Mill Manager', color: 'bg-purple-100 text-purple-800' },
+        'APPROVED_RENCANA_MM': { text: 'Rencana Disetujui MM (Siap Realisasi)', color: 'bg-sky-100 text-sky-800' },
+        'PENDING_ASISTEN_REALISASI': { text: 'Tahap 2 (Realisasi): Menunggu Otorisasi Asisten', color: 'bg-orange-100 text-orange-800' },
+        'PENDING_KTU_REALISASI': { text: 'Tahap 2 (Realisasi): Menunggu Otorisasi KTU', color: 'bg-orange-100 text-orange-800' },
+        'PENDING_MM_REALISASI': { text: 'Tahap 2 (Realisasi): Menunggu Submit Mill Manager', color: 'bg-indigo-100 text-indigo-800' },
+        'FINAL_APPROVED_SAP': { text: 'FINAL SUBMIT MILL MANAGER (SIAP SAP)', color: 'bg-emerald-100 text-emerald-800' }
+      };
+      if (status.startsWith('REJECTED')) return { text: 'DITOLAK (' + status.replace('REJECTED_BY_', '') + ')', color: 'bg-rose-100 text-rose-800' };
+      return map[status] || { text: status, color: 'bg-slate-100 text-slate-800' };
+    }
+
+    function canUserApprove(status, splDivisions) {
+      if (!currentUser) return false;
+      const r = currentUser.role;
+      
+      if (r === 'ASISTEN' && (status === 'PENDING_ASISTEN_RENCANA' || status === 'PENDING_ASISTEN_REALISASI')) {
+        const allowedDivs = currentUser.divisi.split(',').map(d => d.trim());
+        return splDivisions.some(div => allowedDivs.includes(div));
+      }
+      if (r === 'KTU' && (status === 'PENDING_KTU_RENCANA' || status === 'PENDING_KTU_REALISASI')) return true;
+      if (r === 'MILL_MANAGER' && (status === 'PENDING_MM_RENCANA' || status === 'PENDING_MM_REALISASI')) return true;
+      return false;
+    }
+
+    function renderDaftarSPL() {
+      const container = document.getElementById('daftarSPLContainer');
+      const filter = document.getElementById('filterStatusSPL').value;
+      container.innerHTML = '';
+
+      const grouped = {};
+      dataLembur.forEach(row => {
+        if (!grouped[row.SPL_ID]) grouped[row.SPL_ID] = [];
+        grouped[row.SPL_ID].push(row);
+      });
+
+      let actionCount = 0;
+
+      Object.keys(grouped).forEach(splId => {
+        const items = grouped[splId];
+        const head = items[0];
+        const splDivisions = [...new Set(items.map(i => i.DIVISI))];
+        
+        const canApprove = canUserApprove(head.STATUS, splDivisions);
+        const canInputReal = currentUser && (currentUser.role === 'MANDOR' || currentUser.role === 'ASISTEN') && head.STATUS === 'APPROVED_RENCANA_MM';
+
+        if (canApprove || canInputReal) actionCount++;
+
+        if (filter === 'ACTION_NEEDED' && !canApprove && !canInputReal) return;
+        if (filter === 'RENCANA' && !head.STATUS.includes('RENCANA')) return;
+        if (filter === 'READY_REALISASI' && head.STATUS !== 'APPROVED_RENCANA_MM') return;
+        if (filter === 'REALISASI' && !head.STATUS.includes('REALISASI')) return;
+        if (filter === 'FINAL_APPROVED_SAP' && head.STATUS !== 'FINAL_APPROVED_SAP') return;
+
+        const badge = getStatusBadge(head.STATUS);
+        const empNames = items.map(i => `${i.NAMA} (${i.DIVISI})`).join(', ');
+
+        let actionButtons = '';
+        if (canApprove) {
+          const isFinalMM = head.STATUS === 'PENDING_MM_REALISASI' && currentUser.role === 'MILL_MANAGER';
+          const btnApproveLabel = isFinalMM ? 'Submit Persetujuan Akhir (Risdiyanto Ginting)' : `Otorisasi / Approve (${currentUser.nama})`;
+          
+          actionButtons = `
+            <div class="flex flex-wrap gap-2 mt-4 pt-3 border-t border-slate-200">
+              <button onclick="handleApproval('${splId}', 'APPROVE')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow flex items-center transition">
+                <i class="fa-solid fa-check-circle mr-1.5"></i> ${btnApproveLabel}
+              </button>
+              <button onclick="handleApproval('${splId}', 'REJECT')" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow flex items-center transition">
+                <i class="fa-solid fa-times-circle mr-1.5"></i> Reject
+              </button>
+            </div>
+          `;
+        } else if (canInputReal) {
+          actionButtons = `
+            <div class="mt-4 pt-3 border-t border-slate-200">
+              <button onclick="openRealisasiModal('${splId}')" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow flex items-center transition">
+                <i class="fa-solid fa-pen-to-square mr-1.5"></i> Input Realisasi Jam Lembur (Tahap 2)
+              </button>
+            </div>
+          `;
+        }
+
+        container.innerHTML += `
+          <div class="bg-white rounded-2xl p-5 border ${canApprove || canInputReal ? 'border-amber-400 ring-2 ring-amber-100' : 'border-slate-200'} shadow-sm">
+            <div class="flex flex-wrap justify-between items-start gap-2">
+              <div>
+                <span class="font-mono font-extrabold text-emerald-800 text-sm">${splId}</span>
+                <span class="text-xs text-slate-500 ml-2 font-semibold"><i class="fa-regular fa-calendar mr-1"></i>${head.TANGGAL}</span>
+                <span class="text-xs text-slate-400 ml-2">• Dibuat oleh: <b>${head.DIBUAT_OLEH}</b></span>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold ${badge.color}">${badge.text}</span>
+            </div>
+
+            <p class="text-sm font-extrabold text-slate-900 mt-2.5">${head.PEKERJAAN}</p>
+            <p class="text-xs text-slate-600 mt-1"><b>Personil Lembur (${items.length} org):</b> ${empNames}</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/70 text-xs">
+              <div>
+                <span class="text-slate-500 font-semibold block">Rencana Lembur (Tahap 1):</span>
+                <span class="font-extrabold text-slate-800">${head.JAM_MULAI_RENCANA} - ${head.JAM_SELESAI_RENCANA} (${head.TOTAL_JAM_RENCANA} Jam)</span>
+              </div>
+              <div>
+                <span class="text-slate-500 font-semibold block">Realisasi Aktual (Tahap 2):</span>
+                <span class="font-extrabold text-emerald-700">${head.TOTAL_JAM_REAL > 0 ? `${head.JAM_MULAI_REAL} - ${head.JAM_SELESAI_REAL} (${head.TOTAL_JAM_REAL} Jam)` : 'Menunggu pelaksanaan & input realisasi'}</span>
+              </div>
+            </div>
+
+            <!-- KOLOM OTORISASI DIGITAL (PENGGANTI PARAF MANUAL) -->
+            <div class="mt-4 pt-3 border-t border-slate-100">
+              <div class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wider mb-2">Status Otorisasi Digital:</div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-[11px]">
+                <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                  <div class="font-bold text-slate-500">1. Otorisasi Asisten / Staf</div>
+                  <div class="mt-1 font-semibold text-slate-800">Rencana: <span class="text-emerald-700">${head.APP_ASISTEN_RENCANA}</span></div>
+                  <div class="font-semibold text-slate-800">Realisasi: <span class="text-emerald-700">${head.APP_ASISTEN_REAL}</span></div>
+                </div>
+                <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                  <div class="font-bold text-slate-500">2. Otorisasi KTU</div>
+                  <div class="mt-1 font-semibold text-slate-800">Rencana: <span class="text-emerald-700">${head.APP_KTU_RENCANA}</span></div>
+                  <div class="font-semibold text-slate-800">Realisasi: <span class="text-emerald-700">${head.APP_KTU_REAL}</span></div>
+                </div>
+                <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                  <div class="font-bold text-slate-500">3. Mill Manager (Risdiyanto Ginting)</div>
+                  <div class="mt-1 font-semibold text-slate-800">Rencana: <span class="text-emerald-700">${head.APP_MM_RENCANA}</span></div>
+                  <div class="font-semibold text-slate-800">Final Submit: <span class="text-emerald-700">${head.APP_MM_REAL}</span></div>
+                </div>
+              </div>
+            </div>
+
+            ${head.ALASAN_REJECT ? `<div class="mt-3 p-2.5 bg-rose-50 border border-rose-200 rounded-lg text-xs text-rose-700 font-bold">Catatan Penolakan: ${head.ALASAN_REJECT}</div>` : ''}
+            ${actionButtons}
+          </div>
+        `;
+      });
+
+      const badgeNotif = document.getElementById('badgeNotifApproval');
+      if (actionCount > 0) {
+        badgeNotif.innerText = actionCount;
+        badgeNotif.classList.remove('hidden');
+      } else {
+        badgeNotif.classList.add('hidden');
+      }
+    }
+
+    function handleApproval(splId, action) {
+      if (action === 'REJECT') {
+        showAppConfirm('Tolak Dokumen SPL', `Anda akan menolak dokumen ${splId}. Masukkan alasan penolakan:`, true, function(reason) {
+          executeApprovalServer(splId, 'REJECT', reason);
+        });
+      } else {
+        showAppConfirm('Konfirmasi Otorisasi', `Konfirmasi Otorisasi dokumen ${splId} atas nama ${currentUser.nama}?`, false, function() {
+          executeApprovalServer(splId, 'APPROVE', '');
+        });
+      }
+    }
+
+    function executeApprovalServer(splId, action, reason) {
+      showLoading(true);
+      google.script.run.withSuccessHandler(function(res) {
+        showLoading(false);
+        showAppMessage(res.status === 'success' ? 'Otorisasi Diproses' : 'Gagal', res.message, res.status === 'success' ? 'success' : 'error');
+        loadData();
+      }).processApproval(splId, action, currentUser.role, currentUser.nama, reason);
+    }
+
+    function openRealisasiModal(splId) {
+      document.getElementById('realSplId').value = splId;
+      document.getElementById('labelRealSplId').innerText = splId;
+      document.getElementById('realisasiModal').classList.remove('hidden');
+    }
+    function closeRealisasiModal() { document.getElementById('realisasiModal').classList.add('hidden'); }
+
+    function hitungJamRealisasi() {
+      const s = document.getElementById('realJamMulai').value;
+      const e = document.getElementById('realJamSelesai').value;
+      document.getElementById('labelTotalJamReal').innerText = calculateHours(s, e);
+    }
+
+    function submitRealisasi(e) {
+      e.preventDefault();
+      const splId = document.getElementById('realSplId').value;
+      const jm = document.getElementById('realJamMulai').value;
+      const js = document.getElementById('realJamSelesai').value;
+      const tot = parseFloat(document.getElementById('labelTotalJamReal').innerText);
+
+      showLoading(true);
+      google.script.run.withSuccessHandler(function(res) {
+        showLoading(false);
+        closeRealisasiModal();
+        showAppMessage(res.status === 'success' ? 'Realisasi Terkirim' : 'Gagal', res.message, res.status === 'success' ? 'success' : 'error');
+        loadData();
+      }).submitRealisasiLembur(splId, jm, js, tot, currentUser.nama);
+    }
+
+    // --- TAB 4: REKAP BULANAN PER DIVISI & EKSPOR SAP ---
+    function renderRekapDanSAP() {
+      const bulanFilter = document.getElementById('filterBulanRekap').value;
+      const divisiTotals = {
+        'PROSES A': 0, 'PROSES B': 0, 'MAINTENANCE': 0, 'POWER HOUSE': 0,
+        'LAB': 0, 'GUDANG': 0, 'ADMIN': 0, 'BAGGING': 0, 'TEKNIK': 0,
+        'LOGISTIK': 0, 'GA': 0
+      };
+      const tbodySAP = document.getElementById('tbodySAP');
+      tbodySAP.innerHTML = '';
+
+      const approvedData = dataLembur.filter(d => d.STATUS === 'FINAL_APPROVED_SAP' && String(d.TANGGAL).startsWith(bulanFilter));
+
+      approvedData.forEach(row => {
+        const jam = parseFloat(row.TOTAL_JAM_REAL) || 0;
+        if (divisiTotals[row.DIVISI] !== undefined) {
+          divisiTotals[row.DIVISI] += jam;
+        } else {
+          divisiTotals[row.DIVISI] = jam;
+        }
+
+        const parts = String(row.TANGGAL).split('-');
+        const sapDate = parts.length === 3 ? `${parts[2]}.${parts[1]}.${parts[0]}` : row.TANGGAL;
+
+        tbodySAP.innerHTML += `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-4 font-mono font-bold text-slate-800">${row.NIK || '-'}</td>
+            <td class="py-2.5 px-4 font-bold">${row.NAMA}</td>
+            <td class="py-2.5 px-4 text-xs font-extrabold text-emerald-700">${row.DIVISI}</td>
+            <td class="py-2.5 px-4 font-mono text-xs">${sapDate}</td>
+            <td class="py-2.5 px-4 font-mono text-xs">2005 (Overtime)</td>
+            <td class="py-2.5 px-4 font-mono text-xs">${row.JAM_MULAI_REAL}</td>
+            <td class="py-2.5 px-4 font-mono text-xs">${row.JAM_SELESAI_REAL}</td>
+            <td class="py-2.5 px-4 font-extrabold text-sky-700">${jam}</td>
+            <td class="py-2.5 px-4 font-mono text-xs text-slate-500">${row.SPL_ID}</td>
+          </tr>
+        `;
+      });
+
+      const cardsContainer = document.getElementById('rekapDivisiCards');
+      cardsContainer.innerHTML = '';
+      Object.keys(divisiTotals).forEach(div => {
+        cardsContainer.innerHTML += `
+          <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm">
+            <div class="text-[11px] font-extrabold text-emerald-700 uppercase">${div}</div>
+            <div class="text-xl font-extrabold text-slate-900 mt-1">${Math.round(divisiTotals[div] * 10) / 10} <span class="text-xs font-semibold text-slate-500">Jam</span></div>
+          </div>
+        `;
+      });
+    }
+
+    function exportExcelSAP() {
+      const bulanFilter = document.getElementById('filterBulanRekap').value;
+      const approvedData = dataLembur.filter(d => d.STATUS === 'FINAL_APPROVED_SAP' && String(d.TANGGAL).startsWith(bulanFilter));
+
+      if (approvedData.length === 0) {
+        return showAppMessage('Data Kosong', 'Belum ada data lembur berstatus SUBMIT FINAL (Risdiyanto Ginting) pada bulan terpilih.', 'info');
+      }
+
+      const sapRows = approvedData.map(row => {
+        const parts = String(row.TANGGAL).split('-');
+        const sapDate = parts.length === 3 ? `${parts[2]}.${parts[1]}.${parts[0]}` : row.TANGGAL;
+        return {
+          'PERNR (NIK)': row.NIK,
+          'EMPLOYEE_NAME': row.NAMA,
+          'DIVISION': row.DIVISI,
+          'BEGDA (START_DATE)': sapDate,
+          'ENDDA (END_DATE)': sapDate,
+          'AWART (ATTENDANCE_TYPE)': '2005',
+          'BEGUZ (START_TIME)': sapDate,
+          'ENDUZ (END_TIME)': sapDate,
+          'STDAZ (OVERTIME_HOURS)': parseFloat(row.TOTAL_JAM_REAL),
+          'SPL_REFERENCE': row.SPL_ID,
+          'APPROVED_BY_MM': row.APP_MM_REAL
+        };
+      });
+
+      const worksheet = XLSX.utils.json_to_sheet(sapRows);
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, worksheet, "SAP_OVERTIME_MILL");
+      XLSX.writeFile(workbook, `SAP_LEMBUR_MILL_${bulanFilter}.xlsx`);
+    }
+  </script>
+</body>
+</html>
